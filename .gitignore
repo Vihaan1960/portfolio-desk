@@ -1,0 +1,8 @@
+# Exported portfolios — your own holdings, never committed.
+portfolio-desk.json
+*.export.json
+
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
