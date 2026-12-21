@@ -6,6 +6,10 @@ The whole app is one HTML file. No build step, no server, no account, no trackin
 
 **[Open it →](https://vihaan1960.github.io/portfolio-desk/)** · or download `index.html` and double-click it.
 
+![The Analysis tab, showing look-through market-cap and sector exposure](screenshot.png)
+
+*Sample data, not a real portfolio.*
+
 ## The rule the tool is built around
 
 Every number on screen is one of four things, and it says which:
@@ -39,7 +43,7 @@ Everything you enter lives in your browser's IndexedDB, on your device. It is ne
 The app makes exactly two kinds of outbound request, both for public NAV data and neither carrying anything of yours:
 
 - `api.mfapi.in` — scheme search, latest NAV, NAV history.
-- `portal.amfiindia.com` — a fallback read of AMFI's own NAV file when mfapi.in has fallen two or more trading days behind. **This currently always fails from a browser**: AMFI sends no `Access-Control-Allow-Origin` header, so the request is blocked by CORS. The code keeps the attempt — it costs one failed request and starts working the day AMFI allows cross-origin reads — but when mfapi.in lags, the honest outcome today is the amber *"mfapi.in stale"* badge rather than a second source.
+- `portal.amfiindia.com` — a fallback read of AMFI's own NAV file when mfapi.in has fallen two or more trading days behind. Browsers currently block this request (AMFI sends no CORS header), so when mfapi.in lags you see an amber *"mfapi.in stale"* badge instead.
 
 Turn sync off entirely in the NAV panel and the app never touches the network.
 
@@ -61,11 +65,9 @@ Each fund is compared against an index fund whose NAV tracks its benchmark — a
 
 Categories with no honest equity proxy — hybrid, debt, international, fund-of-funds — are deliberately left unmapped. No benchmark is shown for them, because a misleading benchmark is worse than none.
 
-## Hacking on it
+## Editing the app
 
-`index.html` is a bundle: a loader, the inlined dependencies, and the app itself as a JSON string on one line (`<script type="__bundler/template">`). To change the app, decode that line, edit the HTML/CSS/JS inside it, and re-encode it — escaping `</` as `</` so a closing tag inside the string cannot end the script early.
-
-The hero background is a radial gradient. To use a photograph instead, add it as a background layer in front of the gradient on `.pd-home`.
+`index.html` is a bundle: a loader, the inlined dependencies, and the app itself as a JSON string on one line (`<script type="__bundler/template">`). To change the app, decode that line, edit it, and re-encode it, writing every `</` inside the string as `<\u002F` so that a closing tag cannot end the script early.
 
 ## Built with
 
